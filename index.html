@@ -7,6 +7,7 @@
   <meta name="description" content="엑셀 정리, 자료 수집, 반복 확인 업무를 줄이는 프로그램을 만듭니다. 사내 업무 관리와 기존 서비스 기능 개선도 도와드립니다." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://joeylife94.github.io/" />
+  <link rel="icon" href="data:," />
   <!-- Social scrapers do not run language switch JavaScript. Korean is the
        authoritative default until separate localized URLs exist. -->
   <meta property="og:type" content="website" />
@@ -39,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="proof-cards.css" />
-  <link rel="stylesheet" href="signature-theme.css?v=inquiry-1" />
+  <link rel="stylesheet" href="signature-theme.css?v=inquiry-2" />
   <link rel="stylesheet" href="proof-gallery-v2.css" />
 </head>
 <body>
@@ -116,13 +117,13 @@
             <span class="nav-indicator"></span>
             <span class="nav-text" data-i18n="nav-services">서비스</span>
           </a>
-          <a href="#proof" class="nav-link" data-section="proof">
-            <span class="nav-indicator"></span>
-            <span class="nav-text" data-i18n="nav-projects">사례</span>
-          </a>
           <a href="#why" class="nav-link" data-section="why">
             <span class="nav-indicator"></span>
             <span class="nav-text" data-i18n="nav-why">강점</span>
+          </a>
+          <a href="#proof" class="nav-link" data-section="proof">
+            <span class="nav-indicator"></span>
+            <span class="nav-text" data-i18n="nav-projects">사례</span>
           </a>
           <a href="#contact" class="nav-link" data-section="contact">
             <span class="nav-indicator"></span>
@@ -196,6 +197,7 @@
         <p data-i18n="inquiry-intro">전동윤이 직접 읽고, 먼저 자동화해볼 부분이나 더 확인할 점을 답장드립니다.</p>
         <form id="workflow-inquiry" method="post" action="https://formsubmit.co/dongyoun.jeon@gmail.com">
           <input type="hidden" name="_subject" value="[ProblemSolverArc] Portfolio inquiry">
+          <input type="hidden" name="_next" value="https://joeylife94.github.io/?inquiry=sent#inquiry-sent">
           <input type="hidden" name="case" id="inquiry-source" disabled>
           <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="inquiry-context" hidden><span data-i18n="inquiry-case">보고 계셨던 사례</span> · <span hidden data-case="price" data-i18n="inquiry-price">상품 가격 비교</span><span hidden data-case="docs" data-i18n="inquiry-docs">문서 원문 확인</span><span hidden data-case="approval" data-i18n="inquiry-approval">업무 승인 절차</span></div>
@@ -204,12 +206,14 @@
           <label for="inquiry-email" data-i18n="inquiry-email">답장받을 이메일</label>
           <input id="inquiry-email" type="email" name="email" autocomplete="email" maxlength="254" required placeholder="name@company.com">
           <button class="inquiry-submit" type="submit" data-i18n="inquiry-submit">자동화 가능성 물어보기 →</button>
-          <div class="inquiry-status" role="status" aria-live="polite" aria-atomic="true"><span data-state="pending" hidden data-i18n="inquiry-pending">문의 전송 중…</span><span data-state="done" hidden data-i18n="inquiry-done">문의가 접수됐습니다. 보통 24–48시간 안에 이메일로 답장드립니다.</span><span data-state="error" hidden data-i18n="inquiry-error">접수 여부를 확인할 수 없어요. 작성한 내용은 그대로입니다. 다시 시도하거나 아래 이메일로 보내주세요.</span></div>
+          <p id="inquiry-sent" class="inquiry-sent-note" data-i18n="inquiry-done">문의를 전송했습니다. 보통 24–48시간 안에 이메일로 답장드립니다. 답장이 없으면 아래 이메일로 직접 보내주세요.</p>
+          <div class="inquiry-status" role="status" aria-live="polite" aria-atomic="true"><span data-state="pending" hidden data-i18n="inquiry-pending">문의 전송 중…</span><span data-state="done" hidden data-i18n="inquiry-done">문의를 전송했습니다. 보통 24–48시간 안에 이메일로 답장드립니다. 답장이 없으면 아래 이메일로 직접 보내주세요.</span><span data-state="error" hidden data-i18n="inquiry-error">접수 여부를 확인할 수 없어요. 작성한 내용은 그대로입니다. 다시 시도하거나 아래 이메일로 보내주세요.</span></div>
         </form>
         <small data-i18n="contact-reply-time">보통 24–48시간 내에 첫 답변을 드립니다.</small>
         <small data-i18n="inquiry-service">문의 내용과 이메일은 FormSubmit을 통해 전동윤에게 전달됩니다.</small>
         <div class="inquiry-fallback"><span data-i18n="inquiry-fallback">이메일로 직접 문의</span> · <a id="mail-inquiry-link" class="contact-fallback-email" href="mailto:dongyoun.jeon@gmail.com">dongyoun.jeon@gmail.com</a>
           <button type="button" id="copy-inquiry-email" data-i18n="contact-copy-email">이메일 주소 복사</button>
+          <button type="button" id="copy-inquiry-text" data-i18n="inquiry-copy-text">문의 내용 복사</button>
           <span id="copy-email-status" role="status"></span>
         </div>
       </section>
@@ -366,250 +370,12 @@
         </div>
       </section>
 
-      <!-- ── FEATURED PROOF / CASES ───────────────────────────── -->
-      <section class="content-section" id="proof">
-        <!-- Evidence-first featured proof: frozen v1.0 visuals, bounded public claims. -->
-        <nav class="proof-jump-links" aria-label="대표 Proof 빠른 이동" data-i18n-aria="proof-jump-aria">
-          <a href="#price-automation-case" data-i18n="proof-jump-price">상품 가격 조사 자동화</a>
-          <a href="#claimtrace-case" data-i18n="proof-jump-claimtrace">특허 AI 답변의 근거 확인</a>
-          <a href="#guided-agent-proof" data-i18n="proof-jump-guided">AI 업무 요청 검토·승인</a>
-          <a href="#papyr-proof" data-i18n="proof-jump-papyr">팀 문서 관리</a>
-          <a href="#public-sensor-ml-proof" data-i18n="proof-jump-sensor">온도 데이터 예측</a>
-        </nav>
-
-        <div id="price-automation-case" class="case-anchor" aria-hidden="true"></div>
-        <p class="section-label" data-i18n="featured-eyebrow">운영 자동화 사례</p>
-        <p class="featured-status" data-i18n="featured-status">개인 개발 프로젝트 · 기능 시연</p>
-        <h2 data-i18n="featured-h2">상품 가격을 찾아 비교하고 정리하는 일 자동화</h2>
-
-        <div class="case-narrative">
-          <div class="case-block">
-            <p class="case-label" data-i18n="case-baseline-label">기존에는</p>
-            <p data-i18n="case-baseline">해외 상품 가격을 비교하려면 여러 사이트를 검색하고 엑셀에 직접 정리해야 했습니다. 비교 기준이 바뀌면 조사도 다시 해야 했습니다.</p>
-          </div>
-          <div class="case-block case-block--accent">
-            <p class="case-label" data-i18n="case-change-label">이렇게 바꿨습니다</p>
-            <p data-i18n="case-change">상품 가격을 모으고, 같은 상품을 비교하고, 예상 이익을 계산해 결과를 화면과 파일로 정리하는 과정을 연결했습니다.</p>
-          </div>
-          <div class="case-block case-block--result">
-            <p class="case-label" data-i18n="case-result-label">확인한 결과</p>
-            <p data-i18n="case-result">조사 기준이 바뀌어도 같은 과정을 다시 실행해 결과를 화면과 파일로 확인할 수 있게 했습니다.</p>
-          </div>
-          <div class="case-block">
-            <p class="case-label" data-i18n="case-fit-label">이런 업무에 적용할 수 있습니다</p>
-            <p data-i18n="case-fit">가격 비교, 자료 정리, 정기 보고서처럼 같은 단계를 반복하는 업무에 적용할 수 있는 방식입니다.</p>
-          </div>
-        </div>
-
-        <!-- Proof viewer -->
-        <div class="proof-viewer" data-project="e-commerce-scanner" data-autoplay="true">
-          <div class="proof-viewer__progress"></div>
-          <div class="proof-viewer__track">
-            <div class="proof-viewer__slide proof-viewer__slide--active">
-              <img src="img/proof/e-commers-scanner/Market Overview.png" alt="E-Commerce Scanner — Market Overview dashboard" loading="lazy" />
-              <p class="proof-caption" data-i18n="proof-caption-1">여러 시장의 상품·가격을 한 화면에서 비교</p>
-            </div>
-            <div class="proof-viewer__slide">
-              <img src="img/proof/e-commers-scanner/Product Oppeortunities.png" alt="E-Commerce Scanner — Product opportunities" loading="lazy" />
-              <p class="proof-caption" data-i18n="proof-caption-2">조건에 맞는 상품과 예상 이익 확인</p>
-            </div>
-            <div class="proof-viewer__slide">
-              <img src="img/proof/e-commers-scanner/Market Intelligence.png" alt="E-Commerce Scanner — Market intelligence" loading="lazy" />
-              <p class="proof-caption" data-i18n="proof-caption-3">모은 자료를 바탕으로 조사 결과 확인</p>
-            </div>
-          </div>
-          <button class="proof-viewer__btn proof-viewer__btn--prev" aria-label="이전" data-i18n-aria="prev-image">&#8249;</button>
-          <button class="proof-viewer__btn proof-viewer__btn--next" aria-label="다음" data-i18n-aria="next-image">&#8250;</button>
-          <div class="proof-viewer__dots"></div>
-        </div>
-
-        <p class="proof-evidence-note" data-i18n="featured-evidence-note">화면 속 마진·적중률 등은 실제 고객의 판매 성과나 검증된 수익률을 의미하지 않습니다.</p>
-
-        <!-- Proof points -->
-        <div class="proof-points">
-          <p class="proof-points-label" data-i18n="proof-points-label">이 사례로 보여주는 것</p>
-          <div class="proof-points-grid">
-            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-1">손으로 하던 일을 같은 순서로 반복 실행</span></div>
-            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-2">정보 수집부터 정리·확인·보고서까지 연결</span></div>
-            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-3">담당자가 직접 확인할 수 있는 관리 화면</span></div>
-            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-4">필요한 기능부터 만들어 실제로 시험</span></div>
-          </div>
-        </div>
-
-        <a href="#contact" class="inquiry-case-link" data-inquiry-case="price" data-i18n="inquiry-cta-price">우리 팀 가격 조사도 줄일 수 있을까요? →</a>
-        <div class="proof-case-divider"></div>
-        <div id="claimtrace-case" class="case-anchor" aria-hidden="true"></div>
-        <p class="section-label" data-i18n="claimtrace-eyebrow">직접 만든 AI 사례</p>
-        <h2 data-i18n="claimtrace-h2">AI가 알려준 내용, 원문에서 직접 확인할 수 있게</h2>
-        <p class="section-desc" data-i18n="claimtrace-lead">특허 문서를 분석할 때 AI 답변의 근거가 된 원문 위치를 확인하는 도구입니다. 한국어 특허 PDF를 대상으로 제한된 환경에서 테스트했습니다.</p>
-
-        <div class="case-narrative">
-          <div class="case-block">
-            <p class="case-label" data-i18n="claimtrace-problem-label">기존 문제</p>
-            <p data-i18n="claimtrace-problem">AI가 답을 내놓아도 어느 문서를 보고 말했는지 알기 어려우면 믿고 사용하기 어렵습니다.</p>
-          </div>
-          <div class="case-block case-block--accent">
-            <p class="case-label" data-i18n="claimtrace-design-label">바꾼 점</p>
-            <p data-i18n="claimtrace-design">AI 답변에 연결된 문서와 페이지, 글의 위치를 확인할 수 있게 했습니다. 최종 판단은 사람이 별도로 기록합니다.</p>
-          </div>
-          <div class="case-block case-block--result">
-            <p class="case-label" data-i18n="claimtrace-proof-label">직접 확인한 내용</p>
-            <p data-i18n="claimtrace-proof">정해진 테스트에서 AI 답변의 원문 위치로 이동하고 검토 내용을 기록하는 기능이 작동하는지 확인했습니다. 공개 한국어 특허 PDF 2개로도 제한된 테스트를 진행했습니다.</p>
-          </div>
-          <div class="case-block">
-            <p class="case-label" data-i18n="claimtrace-boundary-label">아직 확인하지 않은 부분</p>
-            <p data-i18n="claimtrace-boundary">원문 위치를 찾았다고 AI 해석까지 정확한 것은 아닙니다. 법률 판단, 스캔 이미지의 글자 인식, 실제 고객 환경에서의 운영은 검증하지 않았습니다.</p>
-          </div>
-          <div class="case-block">
-            <p class="case-label" data-i18n="claimtrace-fit-label">활용할 수 있는 업무</p>
-            <p data-i18n="claimtrace-fit">AI가 제시한 답을 원문과 비교해야 하는 문서 검토 업무에 응용할 수 있습니다.</p>
-          </div>
-        </div>
-
-        <div class="proof-viewer" data-project="claimtrace-v1" data-autoplay="true" aria-label="ClaimTrace verified product screenshots">
-          <div class="proof-viewer__progress"></div>
-          <div class="proof-viewer__track">
-            <div class="proof-viewer__slide proof-viewer__slide--active">
-              <img src="https://raw.githubusercontent.com/joeylife94/claim-trace/v1.0-proof/docs/proof/screenshots/05-source-highlight.png" alt="ClaimTrace v1.0 synthetic proof — source highlight at document, page and character span" loading="lazy" decoding="async" />
-              <p class="proof-caption" data-i18n="claimtrace-caption-1">AI 답변의 근거가 된 원문 위치 확인</p>
-            </div>
-            <div class="proof-viewer__slide">
-              <img src="https://raw.githubusercontent.com/joeylife94/claim-trace/v1.0-proof/docs/proof/screenshots/06-human-review.png" alt="ClaimTrace v1.0 synthetic proof — separate human-review record" loading="lazy" decoding="async" />
-              <p class="proof-caption" data-i18n="claimtrace-caption-2">AI의 답변과 사람이 검토한 내용은 따로 기록</p>
-            </div>
-            <div class="proof-viewer__slide">
-              <img src="https://raw.githubusercontent.com/joeylife94/claim-trace/v1.0-proof/docs/proof/screenshots/03-grounded-answer.png" alt="ClaimTrace v1.0 synthetic proof — insufficient evidence guardrail and answer withheld" loading="lazy" decoding="async" />
-              <p class="proof-caption" data-i18n="claimtrace-caption-3">확실한 근거가 없을 때는 무리해서 답하지 않음</p>
-            </div>
-          </div>
-          <button class="proof-viewer__btn proof-viewer__btn--prev" aria-label="이전" data-i18n-aria="prev-image">&#8249;</button>
-          <button class="proof-viewer__btn proof-viewer__btn--next" aria-label="다음" data-i18n-aria="next-image">&#8250;</button>
-          <div class="proof-viewer__dots"></div>
-        </div>
-        <p class="proof-evidence-note" data-i18n="claimtrace-gallery-note">화면은 테스트용 가상 데이터로 확인한 결과입니다. 모든 실제 특허에서 같은 정확도를 보장한다는 뜻은 아닙니다.</p>
-        <div class="proof-source-links">
-          <a class="btn-primary" href="https://github.com/joeylife94/claim-trace" target="_blank" rel="noopener noreferrer" data-i18n="claimtrace-source-repo">GitHub에서 코드 보기 ↗</a>
-          <a class="btn-ghost" href="https://github.com/joeylife94/claim-trace/tree/v1.0-proof/docs/proof" target="_blank" rel="noopener noreferrer" data-i18n="claimtrace-source-evidence">테스트 화면·설명 보기 ↗</a>
-        </div>
-
-        <a href="#contact" class="inquiry-case-link" data-inquiry-case="docs" data-i18n="inquiry-cta-docs">우리 문서에서도 답변 근거를 확인할 수 있을까요? →</a>
-
-        <!-- Supporting projects -->
-        <div class="supporting-section">
-          <p class="section-label" data-i18n="portfolio-eyebrow">더 살펴볼 제작 사례</p>
-          <div class="project-list">
-
-            <article class="project-card project-card--text" id="guided-agent-proof" aria-labelledby="guided-agent-title">
-              <div class="project-card-body">
-                <h4 id="guided-agent-title" data-i18n="card-guided-title">사람이 확인하고 승인하는 AI 업무 도구 (Guided Agent OS)</h4>
-                <p data-i18n="card-guided-desc">업무 요청에 빠진 정보를 되묻고 내부 문서에서 근거를 찾습니다. 담당자가 실행 내용을 승인하면 허용된 조회만 실행하고, 결과와 처리 이력을 남깁니다.</p>
-                <p class="proof-line" data-i18n="card-guided-proof">샘플 데이터로 검색·출처 표시·승인 조건·조회 권한을 점검한 22개 테스트를 모두 통과했습니다.</p>
-                <div class="project-proof-links">
-                  <a href="https://github.com/joeylife94/guided-agent-os#evaluation-evidence" target="_blank" rel="noopener noreferrer" data-i18n="card-guided-evidence">테스트 결과 보기 ↗</a>
-                  <a href="https://github.com/joeylife94/guided-agent-os/blob/main/GUIDED_AGENT_OS_MASTER.md" target="_blank" rel="noopener noreferrer" data-i18n="card-guided-scope">검증 범위 보기 ↗</a>
-                </div>
-                <a href="#contact" class="inquiry-case-link" data-inquiry-case="approval" data-i18n="inquiry-cta-approval">우리 승인 절차에도 적용할 수 있을까요? →</a>
-              </div>
-            </article>
-
-            <div class="project-card" id="papyr-proof">
-              <div class="project-card-img card-carousel">
-                <img class="card-carousel__img card-carousel__img--active" src="img/proof/papyr-us/papyr-us dashborad.png" alt="Papyr.us — Dashboard" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/papyr-us/papyr-us page.png" alt="Papyr.us — Page" loading="lazy" />
-                <button class="card-carousel__btn card-carousel__btn--prev" aria-label="이전">&#8249;</button>
-                <button class="card-carousel__btn card-carousel__btn--next" aria-label="다음">&#8250;</button>
-              </div>
-              <div class="project-card-body">
-                <h4><span data-i18n="card-papyrus-title">팀 문서 협업 도구 (Papyr.us)</span> <span class="proof-status" data-i18n="card-papyrus-stage">문서·접근 권한 기능 테스트</span></h4>
-                <p data-i18n="card-papyrus-desc">작은 팀이 문서를 함께 작성하고, 수정 내역을 되돌리고, 사람마다 볼 수 있는 문서를 구분할 수 있는 협업 도구입니다.</p>
-                <p class="proof-line" data-i18n="card-papyrus-proof">정해진 8가지 사용 상황에서 문서·권한·검색·복원 기능을 확인했습니다. 팀 참여와 권한 취소 후 접근 차단도 테스트했습니다.</p>
-                <p class="proof-boundary" data-i18n="card-papyrus-boundary">팀별 문서 접근 권한을 적용한 검색 기능을 테스트했습니다. AI는 선택 기능이며, 실제 고객 서비스 운영이나 기업용 통합 로그인은 검증하지 않았습니다.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">PostgreSQL FTS</span><span class="tag">Team Authorization</span></div>
-                <p class="proof-image-note" data-i18n="card-papyrus-image-note">이미지는 프로그램 화면 예시입니다. 실제 테스트 근거는 아래 링크에서 확인할 수 있습니다.</p>
-                <div class="project-proof-links">
-                  <a href="https://github.com/joeylife94/papyr-us/blob/main/docs/proof/V1_PROOF_INDEX.md" target="_blank" rel="noopener noreferrer" data-i18n="card-papyrus-index-link">테스트 결과 보기 ↗</a>
-                  <a href="https://github.com/joeylife94/papyr-us/pull/70" target="_blank" rel="noopener noreferrer" data-i18n="card-papyrus-d1-link">팀 접근 권한 테스트 보기 ↗</a>
-                  <a href="https://github.com/joeylife94/papyr-us" target="_blank" rel="noopener noreferrer" data-i18n="card-papyrus-repo-link">GitHub 코드 보기 ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Public-data-only ML proof; source metrics are from the accepted one-week cohort. -->
-            <div class="project-card project-card--sensor" id="public-sensor-ml-proof">
-              <div class="project-card-img">
-                <img src="img/proof/public-sensor-ml/forecast-mae.svg" alt="Measured 1-hour temperature forecasting MAE: naive 0.6480°C, Ridge 0.3578°C; 44.79% lower MAE on a fixed one-week cohort, not a general accuracy claim" loading="lazy" decoding="async" />
-              </div>
-              <div class="project-card-body">
-                <h4><span data-i18n="card-sensor-title">공개 센서 데이터로 기온 예측 실험</span> <span class="proof-status" data-i18n="card-sensor-stage">공개 데이터로 제한된 테스트</span></h4>
-                <p data-i18n="card-sensor-desc">서울시 공개 온도 센서 데이터를 이용해 1시간 뒤 기온을 예측하고, 평소와 크게 다른 측정값을 찾아보는 개인 실험입니다.</p>
-                <p class="proof-line" data-i18n="card-sensor-proof">서울시 센서 672곳의 1주일치 데이터를 시험한 결과, 1시간 뒤 기온 예측 오차가 단순한 예측 방식보다 약 45% 작았습니다(약 0.65°C → 약 0.36°C).</p>
-                <p class="proof-boundary" data-i18n="card-sensor-boundary">해당 1주일에 대한 결과일 뿐 장기간 정확도를 보장하지 않습니다. 이상한 측정값이 실제 센서 고장인지는 확인되지 않았으며, 고객 환경에 적용하지 않았습니다.</p>
-                <div class="tags"><span class="tag">FastAPI</span><span class="tag">Time-Series ML</span><span class="tag">Public Data</span></div>
-                <p class="proof-image-note" data-i18n="card-sensor-image-note">위 그래프는 테스트 결과를 보여줍니다. 실제 프로그램 화면은 아닙니다. 데이터 출처: 서울시 S-DoT(OA-22833).</p>
-                <div class="project-proof-links">
-                  <a href="https://github.com/joeylife94/public-sensor-ml-mvp/blob/main/proof/evidence/BASELINE_EVALUATION.json" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-evidence-link">실험 결과 보기 ↗</a>
-                  <a href="https://github.com/joeylife94/public-sensor-ml-mvp/blob/main/docs/PROJECT_MASTER.md" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-master-link">테스트 범위 보기 ↗</a>
-                  <a href="https://github.com/joeylife94/public-sensor-ml-mvp" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-repo-link">소스 코드 ↗</a>
-                  <a href="https://data.seoul.go.kr/bsp/wgs/dataView/data300View/1992.do" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-source-link">서울시 공개데이터 ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card" id="seoulgyeol-proof">
-              <div class="project-card-img card-carousel">
-                <img class="card-carousel__img card-carousel__img--active" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_1.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_2.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_3.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_4.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_5.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_6.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_7.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_8.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
-                <button class="card-carousel__btn card-carousel__btn--prev" aria-label="이전">&#8249;</button>
-                <button class="card-carousel__btn card-carousel__btn--next" aria-label="다음">&#8250;</button>
-              </div>
-              <div class="project-card-body">
-                <h4 data-i18n="card-seoulgyeol-title">화장품 브랜드 소개·문의 페이지</h4>
-                <p data-i18n="card-seoulgyeol-desc">화장품 브랜드에 관심 있는 고객이 정보를 남길 수 있도록 소개 페이지와 문의 양식을 만들었습니다. 개인별 진단·보고서 자동화는 아직 구현 범위가 아닙니다.</p>
-                <p class="proof-line" data-i18n="card-seoulgyeol-proof">소개 페이지와 문의 화면까지 확인했습니다. 상담 시간이나 고객 응대 속도가 얼마나 개선됐는지는 측정하지 않았습니다.</p>
-                <div class="tags"><span class="tag">Next.js</span><span class="tag">Privacy-First</span></div>
-                <a class="project-visit-link" href="https://seoulgyeol-beauty-lab.sho801921.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="card-seoulgyeol-visit">랜딩 페이지 열기 ↗</a>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <div class="project-card-img card-carousel">
-                <img class="card-carousel__img card-carousel__img--active" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp main.jpg" alt="Restricted Ops Intake MVP" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack connect.png" alt="Restricted Ops Intake MVP — Slack connect" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack fixed chennel connect.png" alt="Restricted Ops Intake MVP — Fixed channel connect" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack fixed chennel.png" alt="Restricted Ops Intake MVP — Fixed channel" loading="lazy" />
-                <img class="card-carousel__img" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack.png" alt="Restricted Ops Intake MVP — Slack" loading="lazy" />
-                <button class="card-carousel__btn card-carousel__btn--prev" aria-label="이전">&#8249;</button>
-                <button class="card-carousel__btn card-carousel__btn--next" aria-label="다음">&#8250;</button>
-              </div>
-              <div class="project-card-body">
-                <h4 data-i18n="card-restricted-title">Slack 업무 요청 관리 도구</h4>
-                <p data-i18n="card-restricted-desc">승인된 Slack 채널에 들어오는 요청을 정리하고, 담당자·마감일·처리 상태를 확인하는 업무 관리 흐름입니다.</p>
-                <p class="proof-line" data-i18n="card-restricted-proof">요청 접수부터 진행 상태와 변경 기록 확인까지 테스트했습니다. 실제 고객 업무에서 얼마나 시간이 줄었는지는 측정하지 않았습니다.</p>
-                <div class="tags"><span class="tag">Next.js</span><span class="tag">Slack</span><span class="tag">Audit Log</span></div>
-              </div>
-            </div>
-
-
-          </div>
-        </div>
-        <div class="proof-next-step">
-          <p data-i18n="proof-next-intro">자료를 모으고 정리하는 일, 팀 문서 관리, 반복 업무 처리에 어려움이 있다면 말씀해 주세요.</p>
-          <a href="#contact" class="btn-primary" data-i18n="proof-next-cta">내 업무도 상담하기 →</a>
-        </div>
-      </section>
-
       <!-- ── WHY WORK WITH ME ─────────────────────────────────── -->
       <section class="content-section" id="why">
         <p class="section-label" data-i18n="why-eyebrow">강점</p>
         <h2 data-i18n="why-h2">실제 업무에서 맡았던 프로젝트</h2>
         <p class="section-desc" data-i18n="why-lead">백엔드·시스템 개발 경력은 5년 이상입니다. 기업과 공공기관의 시스템을 개발·개선했고, 운영팀이 직접 관리하기 쉽게 만듭니다.</p>
-        <p class="section-desc" data-i18n="why-ai-integration">기존 서비스에 문서 검색과 AI 답변 기능을 연동했습니다. 질문에 맞는 자료를 찾아 답변에 활용하는 흐름을 설계하고 구현했습니다.</p>
+        <p class="section-desc" data-i18n="why-ai-integration">기존 서비스에 LLM 기반 문서 검색 및 AI 답변 기능을 연동한 경험이 있습니다. 서비스의 요구사항에 맞춰 검색, 답변 생성, API 및 업무 흐름을 설계하고 구현합니다.</p>
 
         <div class="experience-list">
           <article class="experience-item" id="excel-order-delivery" aria-labelledby="excel-order-title">
@@ -727,6 +493,248 @@
         </div>
       </section>
 
+      <!-- ── FEATURED PROOF / CASES ───────────────────────────── -->
+      <section class="content-section" id="proof">
+        <!-- Evidence-first featured proof: frozen v1.0 visuals, bounded public claims. -->
+        <nav class="proof-jump-links" aria-label="사례로 바로 이동" data-i18n-aria="proof-jump-aria">
+          <a href="#price-automation-case" data-i18n="proof-jump-price">상품 가격 조사 자동화</a>
+          <a href="#claimtrace-case" data-i18n="proof-jump-claimtrace">특허 AI 답변의 근거 확인</a>
+          <a href="#restricted-ops-proof" data-i18n="proof-jump-restricted">Slack 업무 요청 관리</a>
+          <a href="#guided-agent-proof" data-i18n="proof-jump-guided">AI 업무 요청 검토·승인</a>
+          <a href="#papyr-proof" data-i18n="proof-jump-papyr">팀 문서 관리</a>
+          <a href="#public-sensor-ml-proof" data-i18n="proof-jump-sensor">기온 예측 실험</a>
+        </nav>
+
+        <div id="price-automation-case" class="case-anchor" aria-hidden="true"></div>
+        <p class="section-label" data-i18n="featured-eyebrow">운영 자동화 사례</p>
+        <p class="featured-status" data-i18n="featured-status">개인 개발 프로젝트 · 기능 시연</p>
+        <h2 data-i18n="featured-h2">상품 가격을 찾아 비교하고 정리하는 일 자동화</h2>
+
+        <div class="case-narrative">
+          <div class="case-block">
+            <p class="case-label" data-i18n="case-baseline-label">기존에는</p>
+            <p data-i18n="case-baseline">해외 상품 가격을 비교하려면 여러 사이트를 검색하고 엑셀에 직접 정리해야 했습니다. 비교 기준이 바뀌면 조사도 다시 해야 했습니다.</p>
+          </div>
+          <div class="case-block case-block--accent">
+            <p class="case-label" data-i18n="case-change-label">이렇게 바꿨습니다</p>
+            <p data-i18n="case-change">상품 가격을 모으고, 같은 상품을 비교하고, 예상 이익을 계산해 결과를 화면과 파일로 정리하는 과정을 연결했습니다.</p>
+          </div>
+          <div class="case-block case-block--result">
+            <p class="case-label" data-i18n="case-result-label">확인한 결과</p>
+            <p data-i18n="case-result">조사 기준이 바뀌어도 같은 과정을 다시 실행해 결과를 화면과 파일로 확인할 수 있게 했습니다.</p>
+          </div>
+          <div class="case-block">
+            <p class="case-label" data-i18n="case-fit-label">이런 업무에 적용할 수 있습니다</p>
+            <p data-i18n="case-fit">가격 비교, 자료 정리, 정기 보고서처럼 같은 단계를 반복하는 업무에 적용할 수 있는 방식입니다.</p>
+          </div>
+        </div>
+
+        <!-- Proof viewer -->
+        <div class="proof-viewer" data-project="e-commerce-scanner" data-autoplay="true">
+          <div class="proof-viewer__progress"></div>
+          <div class="proof-viewer__track">
+            <div class="proof-viewer__slide proof-viewer__slide--active">
+              <img src="img/proof/e-commers-scanner/Market Overview.png" alt="E-Commerce Scanner — Market Overview dashboard" loading="lazy" />
+              <p class="proof-caption" data-i18n="proof-caption-1">여러 시장의 상품·가격을 한 화면에서 비교</p>
+            </div>
+            <div class="proof-viewer__slide">
+              <img src="img/proof/e-commers-scanner/Product Oppeortunities.png" alt="E-Commerce Scanner — Product opportunities" loading="lazy" />
+              <p class="proof-caption" data-i18n="proof-caption-2">조건에 맞는 상품과 예상 이익 확인</p>
+            </div>
+            <div class="proof-viewer__slide">
+              <img src="img/proof/e-commers-scanner/Market Intelligence.png" alt="E-Commerce Scanner — Market intelligence" loading="lazy" />
+              <p class="proof-caption" data-i18n="proof-caption-3">모은 자료를 바탕으로 조사 결과 확인</p>
+            </div>
+          </div>
+          <button class="proof-viewer__btn proof-viewer__btn--prev" aria-label="이전 이미지" data-i18n-aria="prev-image">&#8249;</button>
+          <button class="proof-viewer__btn proof-viewer__btn--next" aria-label="다음 이미지" data-i18n-aria="next-image">&#8250;</button>
+          <div class="proof-viewer__dots"></div>
+        </div>
+
+        <p class="proof-evidence-note" data-i18n="featured-evidence-note">화면 속 마진·적중률 등은 실제 고객의 판매 성과나 검증된 수익률을 의미하지 않습니다.</p>
+
+        <!-- Proof points -->
+        <div class="proof-points">
+          <p class="proof-points-label" data-i18n="proof-points-label">이 사례로 보여주는 것</p>
+          <div class="proof-points-grid">
+            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-1">손으로 하던 일을 같은 순서로 반복 실행</span></div>
+            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-2">정보 수집부터 정리·확인·보고서까지 연결</span></div>
+            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-3">담당자가 직접 확인할 수 있는 관리 화면</span></div>
+            <div class="proof-point"><span class="proof-point-icon">→</span><span data-i18n="proof-point-4">필요한 기능부터 만들어 실제로 시험</span></div>
+          </div>
+        </div>
+
+        <a href="#contact" class="inquiry-case-link" data-inquiry-case="price" data-i18n="inquiry-cta-price">우리 팀 가격 조사도 줄일 수 있을까요? →</a>
+        <div class="proof-case-divider"></div>
+        <div id="claimtrace-case" class="case-anchor" aria-hidden="true"></div>
+        <p class="section-label" data-i18n="claimtrace-eyebrow">직접 만든 AI 사례</p>
+        <p class="featured-status" data-i18n="claimtrace-status">개인 개발 프로젝트 · 합성 데이터 검증</p>
+        <h2 data-i18n="claimtrace-h2">AI가 알려준 내용, 원문에서 직접 확인할 수 있게</h2>
+        <p class="section-desc" data-i18n="claimtrace-lead">특허 문서를 분석할 때 AI 답변의 근거가 된 원문 위치를 확인하는 도구입니다. 한국어 특허 PDF를 대상으로 제한된 환경에서 테스트했습니다.</p>
+
+        <div class="case-narrative">
+          <div class="case-block">
+            <p class="case-label" data-i18n="claimtrace-problem-label">기존 문제</p>
+            <p data-i18n="claimtrace-problem">AI가 답을 내놓아도 어느 문서를 보고 말했는지 알기 어려우면 믿고 사용하기 어렵습니다.</p>
+          </div>
+          <div class="case-block case-block--accent">
+            <p class="case-label" data-i18n="claimtrace-design-label">바꾼 점</p>
+            <p data-i18n="claimtrace-design">AI 답변에 연결된 문서와 페이지, 글의 위치를 확인할 수 있게 했습니다. 최종 판단은 사람이 별도로 기록합니다.</p>
+          </div>
+          <div class="case-block case-block--result">
+            <p class="case-label" data-i18n="claimtrace-proof-label">직접 확인한 내용</p>
+            <p data-i18n="claimtrace-proof">정해진 테스트에서 AI 답변의 원문 위치로 이동하고 검토 내용을 기록하는 기능이 작동하는지 확인했습니다. 공개 한국어 특허 PDF 2개로도 제한된 테스트를 진행했습니다.</p>
+          </div>
+          <div class="case-block">
+            <p class="case-label" data-i18n="claimtrace-boundary-label">아직 확인하지 않은 부분</p>
+            <p data-i18n="claimtrace-boundary">원문 위치를 찾았다고 AI 해석까지 정확한 것은 아닙니다. 법률 판단, 스캔 이미지의 글자 인식, 실제 고객 환경에서의 운영은 검증하지 않았습니다.</p>
+          </div>
+          <div class="case-block">
+            <p class="case-label" data-i18n="claimtrace-fit-label">활용할 수 있는 업무</p>
+            <p data-i18n="claimtrace-fit">AI가 제시한 답을 원문과 비교해야 하는 문서 검토 업무에 응용할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="proof-viewer" data-project="claimtrace-v1" data-autoplay="true" aria-label="ClaimTrace verified product screenshots">
+          <div class="proof-viewer__progress"></div>
+          <div class="proof-viewer__track">
+            <div class="proof-viewer__slide proof-viewer__slide--active">
+              <img src="https://raw.githubusercontent.com/joeylife94/claim-trace/v1.0-proof/docs/proof/screenshots/05-source-highlight.png" alt="ClaimTrace v1.0 synthetic proof — source highlight at document, page and character span" loading="lazy" decoding="async" />
+              <p class="proof-caption" data-i18n="claimtrace-caption-1">AI 답변의 근거가 된 원문 위치 확인</p>
+            </div>
+            <div class="proof-viewer__slide">
+              <img src="https://raw.githubusercontent.com/joeylife94/claim-trace/v1.0-proof/docs/proof/screenshots/06-human-review.png" alt="ClaimTrace v1.0 synthetic proof — separate human-review record" loading="lazy" decoding="async" />
+              <p class="proof-caption" data-i18n="claimtrace-caption-2">AI의 답변과 사람이 검토한 내용은 따로 기록</p>
+            </div>
+            <div class="proof-viewer__slide">
+              <img src="https://raw.githubusercontent.com/joeylife94/claim-trace/v1.0-proof/docs/proof/screenshots/03-grounded-answer.png" alt="ClaimTrace v1.0 synthetic proof — insufficient evidence guardrail and answer withheld" loading="lazy" decoding="async" />
+              <p class="proof-caption" data-i18n="claimtrace-caption-3">확실한 근거가 없을 때는 무리해서 답하지 않음</p>
+            </div>
+          </div>
+          <button class="proof-viewer__btn proof-viewer__btn--prev" aria-label="이전 이미지" data-i18n-aria="prev-image">&#8249;</button>
+          <button class="proof-viewer__btn proof-viewer__btn--next" aria-label="다음 이미지" data-i18n-aria="next-image">&#8250;</button>
+          <div class="proof-viewer__dots"></div>
+        </div>
+        <p class="proof-evidence-note" data-i18n="claimtrace-gallery-note">화면은 테스트용 가상 데이터로 확인한 결과입니다. 모든 실제 특허에서 같은 정확도를 보장한다는 뜻은 아닙니다.</p>
+        <div class="proof-source-links">
+          <a class="btn-primary" href="https://github.com/joeylife94/claim-trace" target="_blank" rel="noopener noreferrer" data-i18n="claimtrace-source-repo">GitHub에서 코드 보기 ↗</a>
+          <a class="btn-ghost" href="https://github.com/joeylife94/claim-trace/tree/v1.0-proof/docs/proof" target="_blank" rel="noopener noreferrer" data-i18n="claimtrace-source-evidence">테스트 화면·설명 보기 ↗</a>
+        </div>
+
+        <a href="#contact" class="inquiry-case-link" data-inquiry-case="docs" data-i18n="inquiry-cta-docs">우리 문서에서도 답변 근거를 확인할 수 있을까요? →</a>
+
+        <!-- Supporting projects -->
+        <div class="supporting-section">
+          <p class="section-label" data-i18n="portfolio-eyebrow">기술 검증 프로젝트 · AI 업무 도구와 사내 시스템</p>
+          <div class="project-list">
+
+            <div class="project-card" id="restricted-ops-proof">
+              <div class="project-card-img card-carousel">
+                <img class="card-carousel__img card-carousel__img--active" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack connect.png" alt="Restricted Ops Intake MVP — Slack connect" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack fixed chennel connect.png" alt="Restricted Ops Intake MVP — Fixed channel connect" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack fixed chennel.png" alt="Restricted Ops Intake MVP — Fixed channel" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/restricted-ops-intake-mvp/restricted-ops-intake-mvp slack.png" alt="Restricted Ops Intake MVP — Slack" loading="lazy" />
+                <button class="card-carousel__btn card-carousel__btn--prev" aria-label="이전 이미지" data-i18n-aria="prev-image">&#8249;</button>
+                <button class="card-carousel__btn card-carousel__btn--next" aria-label="다음 이미지" data-i18n-aria="next-image">&#8250;</button>
+              </div>
+              <div class="project-card-body">
+                <h4><span data-i18n="card-restricted-title">Slack 업무 요청 관리 도구</span> <span class="proof-status" data-i18n="card-restricted-stage">MVP · 테스트 환경 검증</span></h4>
+                <p data-i18n="card-restricted-desc">승인된 Slack 채널에 들어오는 요청을 정리하고, 담당자·마감일·처리 상태를 확인하는 업무 관리 흐름입니다.</p>
+                <p class="proof-line" data-i18n="card-restricted-proof">요청 접수부터 진행 상태와 변경 기록 확인까지 테스트했습니다. 실제 고객 업무에서 얼마나 시간이 줄었는지는 측정하지 않았습니다.</p>
+                <div class="tags"><span class="tag">Next.js</span><span class="tag">Slack</span><span class="tag">Audit Log</span></div>
+              </div>
+            </div>
+
+            <article class="project-card project-card--text" id="guided-agent-proof" aria-labelledby="guided-agent-title">
+              <div class="project-card-body">
+                <h4 id="guided-agent-title"><span data-i18n="card-guided-title">사람이 확인하고 승인하는 AI 업무 도구 (Guided Agent OS)</span> <span class="proof-status" data-i18n="card-guided-stage">프로토타입 · 샘플 데이터 검증</span></h4>
+                <p data-i18n="card-guided-desc">업무 요청에 빠진 정보를 되묻고 내부 문서에서 근거를 찾습니다. 담당자가 실행 내용을 승인하면 허용된 조회만 실행하고, 결과와 처리 이력을 남깁니다.</p>
+                <p class="proof-line" data-i18n="card-guided-proof">샘플 데이터로 검색·출처 표시·승인 조건·조회 권한을 점검한 22개 테스트를 모두 통과했습니다.</p>
+                <div class="project-proof-links">
+                  <a href="https://github.com/joeylife94/guided-agent-os#evaluation-evidence" target="_blank" rel="noopener noreferrer" data-i18n="card-guided-evidence">테스트 결과 보기 ↗</a>
+                  <a href="https://github.com/joeylife94/guided-agent-os/blob/main/GUIDED_AGENT_OS_MASTER.md" target="_blank" rel="noopener noreferrer" data-i18n="card-guided-scope">검증 범위 보기 ↗</a>
+                </div>
+                <a href="#contact" class="inquiry-case-link" data-inquiry-case="approval" data-i18n="inquiry-cta-approval">우리 승인 절차에도 적용할 수 있을까요? →</a>
+              </div>
+            </article>
+
+            <div class="project-card" id="papyr-proof">
+              <div class="project-card-img card-carousel">
+                <img class="card-carousel__img card-carousel__img--active" src="img/proof/papyr-us/papyr-us dashborad.png" alt="Papyr.us — Dashboard" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/papyr-us/papyr-us page.png" alt="Papyr.us — Page" loading="lazy" />
+                <button class="card-carousel__btn card-carousel__btn--prev" aria-label="이전 이미지" data-i18n-aria="prev-image">&#8249;</button>
+                <button class="card-carousel__btn card-carousel__btn--next" aria-label="다음 이미지" data-i18n-aria="next-image">&#8250;</button>
+              </div>
+              <div class="project-card-body">
+                <h4><span data-i18n="card-papyrus-title">팀 문서 협업 도구 (Papyr.us)</span> <span class="proof-status" data-i18n="card-papyrus-stage">문서·접근 권한 기능 테스트</span></h4>
+                <p data-i18n="card-papyrus-desc">작은 팀이 문서를 함께 작성하고, 수정 내역을 되돌리고, 사람마다 볼 수 있는 문서를 구분할 수 있는 협업 도구입니다.</p>
+                <p class="proof-line" data-i18n="card-papyrus-proof">정해진 8가지 사용 상황에서 문서·권한·검색·복원 기능을 확인했습니다. 팀 참여와 권한 취소 후 접근 차단도 테스트했습니다.</p>
+                <p class="proof-boundary" data-i18n="card-papyrus-boundary">팀별 문서 접근 권한을 적용한 검색 기능을 테스트했습니다. AI는 선택 기능이며, 실제 고객 서비스 운영이나 기업용 통합 로그인은 검증하지 않았습니다.</p>
+                <div class="tags"><span class="tag">React</span><span class="tag">PostgreSQL FTS</span><span class="tag">Team Authorization</span></div>
+                <p class="proof-image-note" data-i18n="card-papyrus-image-note">이미지는 프로그램 화면 예시입니다. 실제 테스트 근거는 아래 링크에서 확인할 수 있습니다.</p>
+                <div class="project-proof-links">
+                  <a href="https://github.com/joeylife94/papyr-us/blob/main/docs/proof/V1_PROOF_INDEX.md" target="_blank" rel="noopener noreferrer" data-i18n="card-papyrus-index-link">테스트 결과 보기 ↗</a>
+                  <a href="https://github.com/joeylife94/papyr-us/pull/70" target="_blank" rel="noopener noreferrer" data-i18n="card-papyrus-d1-link">팀 접근 권한 테스트 보기 ↗</a>
+                  <a href="https://github.com/joeylife94/papyr-us" target="_blank" rel="noopener noreferrer" data-i18n="card-papyrus-repo-link">GitHub 코드 보기 ↗</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <p class="section-label supporting-tier-label" data-i18n="portfolio-extra-eyebrow">추가 역량 · 실험</p>
+          <div class="project-list">
+
+            <!-- Public-data-only ML proof; source metrics are from the accepted one-week cohort. -->
+            <div class="project-card project-card--sensor" id="public-sensor-ml-proof">
+              <div class="project-card-img">
+                <img src="img/proof/public-sensor-ml/forecast-mae.svg" alt="Measured 1-hour temperature forecasting MAE: naive 0.6480°C, Ridge 0.3578°C; 44.79% lower MAE on a fixed one-week cohort, not a general accuracy claim" loading="lazy" decoding="async" />
+              </div>
+              <div class="project-card-body">
+                <h4><span data-i18n="card-sensor-title">공개 센서 데이터로 기온 예측 실험</span> <span class="proof-status" data-i18n="card-sensor-stage">공개 데이터로 제한된 테스트</span></h4>
+                <p data-i18n="card-sensor-desc">서울시 공개 온도 센서 데이터를 이용해 1시간 뒤 기온을 예측하고, 평소와 크게 다른 측정값을 찾아보는 개인 실험입니다.</p>
+                <p class="proof-line" data-i18n="card-sensor-proof">서울시 센서 672곳의 1주일치 데이터(검증 16,128건)를 시험한 결과, 1시간 뒤 기온 예측 오차가 단순한 예측 방식보다 약 45% 작았습니다(약 0.65°C → 약 0.36°C).</p>
+                <p class="proof-boundary" data-i18n="card-sensor-boundary">해당 1주일에 대한 결과일 뿐 장기간 정확도를 보장하지 않습니다. 이상한 측정값이 실제 센서 고장인지는 확인되지 않았으며, 고객 환경에 적용하지 않았습니다.</p>
+                <div class="tags"><span class="tag">FastAPI</span><span class="tag">Time-Series ML</span><span class="tag">Public Data</span></div>
+                <p class="proof-image-note" data-i18n="card-sensor-image-note">위 그래프는 테스트 결과를 보여줍니다. 실제 프로그램 화면은 아닙니다. 데이터 출처: 서울시 S-DoT(OA-22833).</p>
+                <div class="project-proof-links">
+                  <a href="https://github.com/joeylife94/public-sensor-ml-mvp/blob/main/proof/evidence/BASELINE_EVALUATION.json" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-evidence-link">실험 결과 보기 ↗</a>
+                  <a href="https://github.com/joeylife94/public-sensor-ml-mvp/blob/main/docs/PROJECT_MASTER.md" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-master-link">테스트 범위 보기 ↗</a>
+                  <a href="https://github.com/joeylife94/public-sensor-ml-mvp" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-repo-link">소스 코드 ↗</a>
+                  <a href="https://data.seoul.go.kr/bsp/wgs/dataView/data300View/1992.do" target="_blank" rel="noopener noreferrer" data-i18n="card-sensor-source-link">서울시 공개데이터 ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" id="seoulgyeol-proof">
+              <div class="project-card-img card-carousel">
+                <img class="card-carousel__img card-carousel__img--active" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_1.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_2.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_3.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_4.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_5.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_6.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_7.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <img class="card-carousel__img" src="img/proof/seoulgyeol-beauty-lab/K-beauty_screenshot_8.png" alt="SeoulGyeol Beauty Lab" loading="lazy" />
+                <button class="card-carousel__btn card-carousel__btn--prev" aria-label="이전 이미지" data-i18n-aria="prev-image">&#8249;</button>
+                <button class="card-carousel__btn card-carousel__btn--next" aria-label="다음 이미지" data-i18n-aria="next-image">&#8250;</button>
+              </div>
+              <div class="project-card-body">
+                <h4><span data-i18n="card-seoulgyeol-title">화장품 브랜드 소개·문의 페이지</span> <span class="proof-status" data-i18n="card-seoulgyeol-stage">화면 구현 · 효과 미측정</span></h4>
+                <p data-i18n="card-seoulgyeol-desc">화장품 브랜드에 관심 있는 고객이 정보를 남길 수 있도록 소개 페이지와 문의 양식을 만들었습니다. 개인별 진단·보고서 자동화는 아직 구현 범위가 아닙니다.</p>
+                <p class="proof-line" data-i18n="card-seoulgyeol-proof">소개 페이지와 문의 화면까지 확인했습니다. 상담 시간이나 고객 응대 속도가 얼마나 개선됐는지는 측정하지 않았습니다.</p>
+                <div class="tags"><span class="tag">Next.js</span><span class="tag">Privacy-First</span></div>
+                <a class="project-visit-link" href="https://seoulgyeol-beauty-lab.sho801921.workers.dev/" target="_blank" rel="noopener noreferrer" data-i18n="card-seoulgyeol-visit">랜딩 페이지 열기 ↗</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="proof-next-step">
+          <p data-i18n="proof-next-intro">자료를 모으고 정리하는 일, 팀 문서 관리, 반복 업무 처리에 어려움이 있다면 말씀해 주세요.</p>
+          <a href="#contact" class="btn-primary" data-i18n="proof-next-cta">내 업무도 상담하기 →</a>
+        </div>
+      </section>
+
       <!-- ── FOOTER ───────────────────────────────────────────── -->
       <footer class="site-footer">
         <div class="footer-inner">
@@ -751,10 +759,10 @@
   </div>
 
   <!-- Source of truth for buyer-facing copy: i18n.js. Korean fallback strings should stay aligned. -->
-  <script src="i18n.js?v=inquiry-1"></script>
+  <script src="i18n.js?v=inquiry-2"></script>
   <script src="signature-motion.js" defer></script>
   <script src="proof-gallery-lightbox.js" defer></script>
-  <script src="contact-utilities.js?v=inquiry-1" defer></script>
+  <script src="contact-utilities.js?v=inquiry-2" defer></script>
 
   <script>
   (function () {

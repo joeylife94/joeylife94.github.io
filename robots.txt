@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /README
 Sitemap: https://joeylife94.github.io/sitemap.xml

@@ -30,7 +30,7 @@
       'inquiry-cta-docs': "우리 문서에서도 답변 근거를 확인할 수 있을까요? →",
       'inquiry-cta-approval': "우리 승인 절차에도 적용할 수 있을까요? →",
       'inquiry-pending': "문의 전송 중…",
-      'inquiry-done': "문의가 접수됐습니다. 보통 24–48시간 안에 이메일로 답장드립니다.",
+      'inquiry-done': "문의를 전송했습니다. 보통 24–48시간 안에 이메일로 답장드립니다. 답장이 없으면 아래 이메일로 직접 보내주세요.",
       'inquiry-error': "접수 여부를 확인할 수 없어요. 작성한 내용은 그대로입니다. 다시 시도하거나 아래 이메일로 보내주세요.",
       'inquiry-fallback': "이메일로 직접 문의",
       'proof-jump-price': "상품 가격 조사 자동화",
@@ -158,7 +158,19 @@
       'proof-point-3': "담당자가 직접 확인할 수 있는 관리 화면",
       'proof-point-4': "필요한 기능부터 만들어 실제로 시험",
 
-      'portfolio-eyebrow': "더 살펴볼 제작 사례",
+      'portfolio-eyebrow': "기술 검증 프로젝트 · AI 업무 도구와 사내 시스템",
+
+      'portfolio-extra-eyebrow': "추가 역량 · 실험",
+
+      'card-restricted-stage': "MVP · 테스트 환경 검증",
+
+      'card-guided-stage': "프로토타입 · 샘플 데이터 검증",
+
+      'card-seoulgyeol-stage': "화면 구현 · 효과 미측정",
+
+      'claimtrace-status': "개인 개발 프로젝트 · 합성 데이터 검증",
+
+      'inquiry-copy-text': "문의 내용 복사",
       'card-guided-title': "사람이 확인하고 승인하는 AI 업무 도구 (Guided Agent OS)",
       'card-guided-desc': "업무 요청에 빠진 정보를 되묻고 내부 문서에서 근거를 찾습니다. 담당자가 실행 내용을 승인하면 허용된 조회만 실행하고, 결과와 처리 이력을 남깁니다.",
       'card-guided-proof': "샘플 데이터로 검색·출처 표시·승인 조건·조회 권한을 점검한 22개 테스트를 모두 통과했습니다.",
@@ -179,7 +191,7 @@
       'card-papyrus-repo-link': "GitHub 코드 보기 ↗",
       'card-sensor-stage': "공개 데이터로 제한된 테스트",
       'card-sensor-desc': "서울시 공개 온도 센서 데이터를 이용해 1시간 뒤 기온을 예측하고, 평소와 크게 다른 측정값을 찾아보는 개인 실험입니다.",
-      'card-sensor-proof': "서울시 센서 672곳의 1주일치 데이터를 시험한 결과, 1시간 뒤 기온 예측 오차가 단순한 예측 방식보다 약 45% 작았습니다(약 0.65°C → 약 0.36°C).",
+      'card-sensor-proof': "서울시 센서 672곳의 1주일치 데이터(검증 16,128건)를 시험한 결과, 1시간 뒤 기온 예측 오차가 단순한 예측 방식보다 약 45% 작았습니다(약 0.65°C → 약 0.36°C).",
       'card-sensor-boundary': "해당 1주일에 대한 결과일 뿐 장기간 정확도를 보장하지 않습니다. 이상한 측정값이 실제 센서 고장인지는 확인되지 않았으며, 고객 환경에 적용하지 않았습니다.",
       'card-sensor-image-note': "위 그래프는 테스트 결과를 보여줍니다. 실제 프로그램 화면은 아닙니다. 데이터 출처: 서울시 S-DoT(OA-22833).",
       'card-sensor-evidence-link': "실험 결과 보기 ↗",
@@ -189,6 +201,7 @@
       'proof-jump-aria': "사례로 바로 이동",
       'proof-jump-claimtrace': "특허 AI 답변의 근거 확인",
       'proof-jump-guided': "AI 업무 요청 검토·승인",
+      'proof-jump-restricted': "Slack 업무 요청 관리",
       'proof-jump-papyr': "팀 문서 관리",
       'proof-jump-sensor': "기온 예측 실험",
       'proof-next-intro': "자료를 모으고 정리하는 일, 팀 문서 관리, 반복 업무 처리에 어려움이 있다면 말씀해 주세요.",
@@ -198,7 +211,7 @@
       'why-eyebrow': '강점',
       'why-h2': "실제 업무에서 맡았던 프로젝트",
       'why-lead': "백엔드·시스템 개발 경력은 5년 이상입니다. 기업과 공공기관의 시스템을 개발·개선했고, 운영팀이 직접 관리하기 쉽게 만듭니다.",
-      'why-ai-integration': "기존 서비스에 문서 검색과 AI 답변 기능을 연동했습니다. 질문에 맞는 자료를 찾아 답변에 활용하는 흐름을 설계하고 구현했습니다.",
+      'why-ai-integration': "기존 서비스에 LLM 기반 문서 검색 및 AI 답변 기능을 연동한 경험이 있습니다. 서비스의 요구사항에 맞춰 검색, 답변 생성, API 및 업무 흐름을 설계하고 구현합니다.",
       'junctionx-title': "Junction X Kyutech 2026 트랙 수상",
       'junctionx-award': "팀 KMJ · Hack Extreme Environments Award",
       'junctionx-desc': "팀 프로젝트 MICHIBIKI는 LoRa 통신을 가정한 프로토타입입니다. 통신이 어려운 환경에서 위치를 확인하고 긴급 알림을 보내는 흐름을 모의 시연했습니다.",
@@ -303,7 +316,7 @@
       'inquiry-cta-docs': "Could we trace answers back to our own documents? →",
       'inquiry-cta-approval': "Could this work with our approval process? →",
       'inquiry-pending': "Sending your inquiry…",
-      'inquiry-done': "Your inquiry was received. Expect a reply by email, usually within 24–48 hours.",
+      'inquiry-done': "Your inquiry was sent. I usually reply by email within 24–48 hours. If you don't hear back, please email me directly below.",
       'inquiry-error': "Receipt could not be confirmed. Your text is still here. Try again or email me below.",
       'inquiry-fallback': "Prefer to email?",
       'proof-jump-price': "Product price research automation",
@@ -431,7 +444,19 @@
       'proof-point-3': "Give the team a screen to review results",
       'proof-point-4': "Start with a small feature set that can be tested",
 
-      'portfolio-eyebrow': "More examples",
+      'portfolio-eyebrow': "Technical proof projects · AI work tools and internal systems",
+
+      'portfolio-extra-eyebrow': "Additional skills · experiments",
+
+      'card-restricted-stage': "MVP · verified in a test environment",
+
+      'card-guided-stage': "Prototype · verified with sample data",
+
+      'card-seoulgyeol-stage': "Screens built · impact not measured",
+
+      'claimtrace-status': "Personal project · verified with synthetic data",
+
+      'inquiry-copy-text': "Copy my message",
       'card-guided-title': "AI request handling with human approval (Guided Agent OS)",
       'card-guided-desc': "The tool asks for missing details and finds supporting information in internal documents. After a reviewer approves the action, it runs only permitted read-only lookups and logs the result.",
       'card-guided-proof': "All 22 tests passed on sample data, covering search, source references, approval rules, and lookup permissions.",
@@ -462,6 +487,7 @@
       'proof-jump-aria': "Jump to examples",
       'proof-jump-claimtrace': "AI source checking",
       'proof-jump-guided': "AI request review and approval",
+      'proof-jump-restricted': "Slack request tracking",
       'proof-jump-papyr': "Team document management",
       'proof-jump-sensor': "Temperature forecast experiment",
       'proof-next-intro': "Need help collecting information, organizing team documents, or reducing repetitive tasks? Tell me about the work.",
@@ -471,7 +497,7 @@
       'why-eyebrow': 'Why work with me',
       'why-h2': "Selected client and production projects",
       'why-lead': "I have 5+ years of experience in backend and systems engineering, including building and improving software that operations teams use at businesses and public-sector organizations.",
-      'why-ai-integration': "I integrated document search and AI-generated answers into an existing service. I designed and implemented the workflow that finds relevant documents and uses them to answer questions.",
+      'why-ai-integration': "I have experience integrating LLM-based document search and AI answers into an existing service. I design and build the search, answer generation, APIs and workflow to fit each service's requirements.",
       'junctionx-title': "Junction X Kyutech 2026 track award",
       'junctionx-award': "Team KMJ · Hack Extreme Environments Award",
       'junctionx-desc': "Our team demonstrated MICHIBIKI, a LoRa concept prototype that simulated location checks and emergency alerts in areas with limited connectivity.",
@@ -576,7 +602,7 @@
       'inquiry-cta-docs': "自社文書でも回答の根拠を確認できますか？ →",
       'inquiry-cta-approval': "自社の承認フローにも使えますか？ →",
       'inquiry-pending': "送信中です…",
-      'inquiry-done': "お問い合わせを受け付けました。通常24〜48時間以内にメールで返信します。",
+      'inquiry-done': "お問い合わせを送信しました。通常24〜48時間以内にメールで返信します。返信がない場合は、下記メールへ直接ご連絡ください。",
       'inquiry-error': "受付を確認できませんでした。入力内容は残っています。再送するか、下記メールでご連絡ください。",
       'inquiry-fallback': "メールで直接問い合わせる",
       'proof-jump-price': "商品価格調査の自動化",
@@ -704,7 +730,19 @@
       'proof-point-3': "担当者が結果を見るための管理画面",
       'proof-point-4': "必要な機能から作り、実際に試す",
 
-      'portfolio-eyebrow': "その他の制作・検証事例",
+      'portfolio-eyebrow': "技術検証プロジェクト · AI業務ツールと社内システム",
+
+      'portfolio-extra-eyebrow': "その他のスキル · 実験",
+
+      'card-restricted-stage': "MVP · テスト環境で検証",
+
+      'card-guided-stage': "プロトタイプ · サンプルデータで検証",
+
+      'card-seoulgyeol-stage': "画面を実装 · 効果は未測定",
+
+      'claimtrace-status': "個人開発 · 合成データで検証",
+
+      'inquiry-copy-text': "問い合わせ内容をコピー",
       'card-guided-title': "担当者の承認を経て動くAI業務ツール（Guided Agent OS）",
       'card-guided-desc': "依頼に不足している情報を聞き返し、社内文書から根拠を探します。担当者が処理内容を承認すると、許可された読み取り専用の照会だけを実行し、結果と履歴を記録します。",
       'card-guided-proof': "サンプルデータで検索、出典の表示、承認条件、照会権限を確認し、22件すべてのテストに合格しました。",
@@ -735,6 +773,7 @@
       'proof-jump-aria': "事例へ移動",
       'proof-jump-claimtrace': "AI回答の元文書を確認",
       'proof-jump-guided': "AI業務ツールの確認・承認",
+      'proof-jump-restricted': "Slack依頼の管理",
       'proof-jump-papyr': "チームの文書管理",
       'proof-jump-sensor': "気温予測の実験",
       'proof-next-intro': "資料の収集・整理、チームの文書管理、繰り返す作業などでお困りなら、ご相談ください。",
@@ -744,7 +783,7 @@
       'why-eyebrow': '強み',
       'why-h2': "担当した実務プロジェクト",
       'why-lead': "バックエンド・システム開発の経験は5年以上です。企業や公共機関のシステムを開発・改善し、現場のチームが運用しやすい仕組みづくりを心がけています。",
-      'why-ai-integration': "既存のサービスに文書検索とAI回答機能を組み込みました。質問に関連する資料を検索し、その内容を回答に反映する仕組みを設計・実装しました。",
+      'why-ai-integration': "既存のサービスにLLMを使った文書検索とAI回答機能を連携した経験があります。サービスの要件に合わせて、検索、回答生成、API、業務フローを設計・実装します。",
       'junctionx-title': "Junction X Kyutech 2026 トラック受賞",
       'junctionx-award': "チームKMJ · Hack Extreme Environments Award",
       'junctionx-desc': "チームで、LoRa通信を想定した試作アプリ「MICHIBIKI」を発表しました。通信が難しい環境での位置確認と緊急通知の流れを模擬実演しました。",
@@ -837,8 +876,16 @@
   var SUPPORTED = ['ko', 'en', 'ja'];
   var STORAGE_KEY = 'psa-lang';
 
+  // localStorage access throws when site data is blocked; never let that stop translation.
+  function readStored() {
+    try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+
   function getInitialLang() {
-    var stored = localStorage.getItem(STORAGE_KEY);
+    // ?lang=en|ja|ko gives a shareable link for a cold visitor (e.g. from Upwork).
+    var param = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+    if (param && SUPPORTED.indexOf(param) !== -1) return param;
+    var stored = readStored();
     if (stored && SUPPORTED.indexOf(stored) !== -1) return stored;
     return 'ko';
   }
@@ -883,7 +930,7 @@
       btn.classList.toggle('lang-btn--active', btn.getAttribute('data-lang') === lang);
     });
 
-    localStorage.setItem(STORAGE_KEY, lang);
+    try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage blocked */ }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
