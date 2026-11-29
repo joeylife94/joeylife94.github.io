@@ -1,6 +1,14 @@
 name: Signature V1 Motion Preview
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'i18n.js'
+      - 'signature-theme.css'
+      - 'signature-motion.js'
+      - '.github/workflows/signature-preview.yml'
   pull_request:
     branches: [main]
     paths:
