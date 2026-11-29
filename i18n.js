@@ -160,13 +160,13 @@
 
       'portfolio-eyebrow': "기술 검증 프로젝트 · AI 업무 도구와 사내 시스템",
 
-      'portfolio-extra-eyebrow': "추가 역량 · 개인 실험",
+      'portfolio-extra-eyebrow': "추가 역량 · 실험",
 
       'card-restricted-stage': "MVP · 테스트 환경 검증",
 
       'card-guided-stage': "프로토타입 · 샘플 데이터 검증",
 
-      'card-seoulgyeol-stage': "자체 프로젝트 · 화면 구현",
+      'card-seoulgyeol-stage': "화면 구현 · 효과 미측정",
 
       'claimtrace-status': "개인 개발 프로젝트 · 합성 데이터 검증",
 
@@ -446,13 +446,13 @@
 
       'portfolio-eyebrow': "Technical proof projects · AI work tools and internal systems",
 
-      'portfolio-extra-eyebrow': "Additional skills · personal experiments",
+      'portfolio-extra-eyebrow': "Additional skills · experiments",
 
       'card-restricted-stage': "MVP · verified in a test environment",
 
       'card-guided-stage': "Prototype · verified with sample data",
 
-      'card-seoulgyeol-stage': "Own project · screens built",
+      'card-seoulgyeol-stage': "Screens built · impact not measured",
 
       'claimtrace-status': "Personal project · verified with synthetic data",
 
@@ -732,13 +732,13 @@
 
       'portfolio-eyebrow': "技術検証プロジェクト · AI業務ツールと社内システム",
 
-      'portfolio-extra-eyebrow': "その他のスキル · 個人実験",
+      'portfolio-extra-eyebrow': "その他のスキル · 実験",
 
       'card-restricted-stage': "MVP · テスト環境で検証",
 
       'card-guided-stage': "プロトタイプ · サンプルデータで検証",
 
-      'card-seoulgyeol-stage': "自主プロジェクト · 画面を実装",
+      'card-seoulgyeol-stage': "画面を実装 · 効果は未測定",
 
       'claimtrace-status': "個人開発 · 合成データで検証",
 
