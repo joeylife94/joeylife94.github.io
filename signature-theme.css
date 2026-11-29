@@ -565,3 +565,5 @@ h3,h4 { color: var(--heading); }
 }
 .supporting-tier-label { margin-top: 34px; }
 .inquiry-fallback button + button { margin-left: 4px; }
+.inquiry-sent-note { display: none; margin: 10px 0 0; font-weight: 650; }
+.inquiry-sent-note:target { display: block; }

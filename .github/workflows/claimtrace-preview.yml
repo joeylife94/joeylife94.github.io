@@ -138,7 +138,7 @@ jobs:
                 const href=el.getAttribute('href');
                 return {href,exists:Boolean(href?.startsWith('#') && document.querySelector(href))};
               }));
-              if (jumpTargets.length!==5 || !jumpTargets.every(item=>item.exists) || !jumpTargets.some(item=>item.href==='#guided-agent-proof')) {
+              if (jumpTargets.length!==6 || !jumpTargets.every(item=>item.exists) || !jumpTargets.some(item=>item.href==='#guided-agent-proof')) {
                 throw Error('Proof jump target missing');
               }
               if (await page.locator('.proof-next-step a[href="#contact"]').count()!==1) throw Error('Proof inquiry CTA missing');

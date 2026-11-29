@@ -197,7 +197,7 @@
         <p data-i18n="inquiry-intro">전동윤이 직접 읽고, 먼저 자동화해볼 부분이나 더 확인할 점을 답장드립니다.</p>
         <form id="workflow-inquiry" method="post" action="https://formsubmit.co/dongyoun.jeon@gmail.com">
           <input type="hidden" name="_subject" value="[ProblemSolverArc] Portfolio inquiry">
-          <input type="hidden" name="_next" value="https://joeylife94.github.io/?inquiry=sent#contact">
+          <input type="hidden" name="_next" value="https://joeylife94.github.io/?inquiry=sent#inquiry-sent">
           <input type="hidden" name="case" id="inquiry-source" disabled>
           <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="inquiry-context" hidden><span data-i18n="inquiry-case">보고 계셨던 사례</span> · <span hidden data-case="price" data-i18n="inquiry-price">상품 가격 비교</span><span hidden data-case="docs" data-i18n="inquiry-docs">문서 원문 확인</span><span hidden data-case="approval" data-i18n="inquiry-approval">업무 승인 절차</span></div>
@@ -206,7 +206,8 @@
           <label for="inquiry-email" data-i18n="inquiry-email">답장받을 이메일</label>
           <input id="inquiry-email" type="email" name="email" autocomplete="email" maxlength="254" required placeholder="name@company.com">
           <button class="inquiry-submit" type="submit" data-i18n="inquiry-submit">자동화 가능성 물어보기 →</button>
-          <div class="inquiry-status" role="status" aria-live="polite" aria-atomic="true"><span data-state="pending" hidden data-i18n="inquiry-pending">문의 전송 중…</span><span data-state="done" hidden data-i18n="inquiry-done">문의가 접수됐습니다. 보통 24–48시간 안에 이메일로 답장드립니다.</span><span data-state="error" hidden data-i18n="inquiry-error">접수 여부를 확인할 수 없어요. 작성한 내용은 그대로입니다. 다시 시도하거나 아래 이메일로 보내주세요.</span></div>
+          <p id="inquiry-sent" class="inquiry-sent-note" data-i18n="inquiry-done">문의를 전송했습니다. 보통 24–48시간 안에 이메일로 답장드립니다. 답장이 없으면 아래 이메일로 직접 보내주세요.</p>
+          <div class="inquiry-status" role="status" aria-live="polite" aria-atomic="true"><span data-state="pending" hidden data-i18n="inquiry-pending">문의 전송 중…</span><span data-state="done" hidden data-i18n="inquiry-done">문의를 전송했습니다. 보통 24–48시간 안에 이메일로 답장드립니다. 답장이 없으면 아래 이메일로 직접 보내주세요.</span><span data-state="error" hidden data-i18n="inquiry-error">접수 여부를 확인할 수 없어요. 작성한 내용은 그대로입니다. 다시 시도하거나 아래 이메일로 보내주세요.</span></div>
         </form>
         <small data-i18n="contact-reply-time">보통 24–48시간 내에 첫 답변을 드립니다.</small>
         <small data-i18n="inquiry-service">문의 내용과 이메일은 FormSubmit을 통해 전동윤에게 전달됩니다.</small>
@@ -691,7 +692,7 @@
               <div class="project-card-body">
                 <h4><span data-i18n="card-sensor-title">공개 센서 데이터로 기온 예측 실험</span> <span class="proof-status" data-i18n="card-sensor-stage">공개 데이터로 제한된 테스트</span></h4>
                 <p data-i18n="card-sensor-desc">서울시 공개 온도 센서 데이터를 이용해 1시간 뒤 기온을 예측하고, 평소와 크게 다른 측정값을 찾아보는 개인 실험입니다.</p>
-                <p class="proof-line" data-i18n="card-sensor-proof">서울시 센서 672곳의 1주일치 데이터를 시험한 결과, 1시간 뒤 기온 예측 오차가 단순한 예측 방식보다 약 45% 작았습니다(약 0.65°C → 약 0.36°C).</p>
+                <p class="proof-line" data-i18n="card-sensor-proof">서울시 센서 672곳의 1주일치 데이터(검증 16,128건)를 시험한 결과, 1시간 뒤 기온 예측 오차가 단순한 예측 방식보다 약 45% 작았습니다(약 0.65°C → 약 0.36°C).</p>
                 <p class="proof-boundary" data-i18n="card-sensor-boundary">해당 1주일에 대한 결과일 뿐 장기간 정확도를 보장하지 않습니다. 이상한 측정값이 실제 센서 고장인지는 확인되지 않았으며, 고객 환경에 적용하지 않았습니다.</p>
                 <div class="tags"><span class="tag">FastAPI</span><span class="tag">Time-Series ML</span><span class="tag">Public Data</span></div>
                 <p class="proof-image-note" data-i18n="card-sensor-image-note">위 그래프는 테스트 결과를 보여줍니다. 실제 프로그램 화면은 아닙니다. 데이터 출처: 서울시 S-DoT(OA-22833).</p>

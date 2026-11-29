@@ -21,18 +21,21 @@
       email: '이메일 주소를 복사했어요.',
       text: '문의 내용을 복사했어요. 메일이나 메신저에 붙여넣어 보내주세요.',
       empty: '복사할 문의 내용을 먼저 적어주세요.',
+      draftCut: '내용이 길어 이메일 초안에는 앞부분만 넣었어요. 「문의 내용 복사」로 전체를 복사해 붙여넣어 주세요.',
       failure: '자동 복사가 안 됐어요. 직접 선택해서 복사해 주세요.'
     },
     en: {
       email: 'Email address copied.',
       text: 'Your message was copied. Paste it into an email or chat to send it.',
       empty: 'Write your message first, then copy it.',
+      draftCut: 'Your message is long, so the email draft holds only the first part. Use “Copy my message” and paste the full text.',
       failure: 'Copy failed. Please select the text and copy it yourself.'
     },
     ja: {
       email: 'メールアドレスをコピーしました。',
       text: '問い合わせ内容をコピーしました。メールやチャットに貼り付けて送ってください。',
       empty: '先に問い合わせ内容を入力してください。',
+      draftCut: '内容が長いため、メールの下書きには前半だけを入れました。「問い合わせ内容をコピー」で全文をコピーして貼り付けてください。',
       failure: 'コピーできませんでした。直接選択してコピーしてください。'
     }
   };
@@ -86,21 +89,35 @@
 
   // The visitor's own words plus the case they came from and their reply address,
   // as plain text for the email fallback and the copy button.
-  function inquiryText() {
+  function inquiryParts() {
     const message = task.value.trim();
-    if (!message) return '';
-    const lines = [message, ''];
+    const extra = [];
     const selected = form.querySelector('[data-case]:not([hidden])');
     if (selected && !context.hidden) {
       const heading = context.querySelector('[data-i18n="inquiry-case"]');
-      lines.push((heading ? heading.textContent.trim() + ': ' : '') + selected.textContent.trim());
+      extra.push((heading ? heading.textContent.trim() + ': ' : '') + selected.textContent.trim());
     }
     const reply = email.value.trim();
     if (reply) {
       const label = form.querySelector('label[for="inquiry-email"]');
-      lines.push((label ? label.textContent.trim() + ': ' : '') + reply);
+      extra.push((label ? label.textContent.trim() + ': ' : '') + reply);
     }
-    return lines.join('\n').trim();
+    return { message, extra };
+  }
+  function inquiryText() {
+    const { message, extra } = inquiryParts();
+    return message ? [message, ''].concat(extra).join('\n').trim() : '';
+  }
+  // Email drafts travel inside a link, so the message is capped. The case and reply
+  // address go first so a cut never drops them; whole characters only (emoji-safe).
+  const DRAFT_LIMIT = 1200;
+  function draftText() {
+    const { message, extra } = inquiryParts();
+    if (!message) return { text: '', cut: false };
+    const chars = Array.from(message);
+    const cut = chars.length > DRAFT_LIMIT;
+    const body = cut ? chars.slice(0, DRAFT_LIMIT).join('') + '…' : message;
+    return { text: extra.concat(extra.length ? [''] : [], [body]).join('\n'), cut };
   }
 
   if (copyEmailButton && mailLink) {
@@ -133,10 +150,16 @@
     // choose email. Built on click so it always reflects the current text and language.
     mailLink.addEventListener('click', () => {
       const base = mailLink.getAttribute('href').replace(/[?&]body=[^&]*/, '');
-      const text = inquiryText();
-      mailLink.setAttribute('href', text
-        ? base + (base.includes('?') ? '&' : '?') + 'body=' + encodeURIComponent(text.slice(0, 1500))
-        : base);
+      const draft = draftText();
+      let href = base;
+      try {
+        if (draft.text) href = base + (base.includes('?') ? '&' : '?') + 'body=' + encodeURIComponent(draft.text);
+      } catch (error) { /* keep the plain address link */ }
+      mailLink.setAttribute('href', href);
+      if (draft.cut) {
+        copyState.result = 'draftCut';
+        renderCopyStatus();
+      }
     });
   }
   new MutationObserver(renderCopyStatus).observe(document.documentElement, {
@@ -158,11 +181,14 @@
   // The marker is removed from the address so a reload or a shared link does not repeat it.
   const params = new URLSearchParams(location.search);
   if (params.get('inquiry') === 'sent') {
+    // Without JavaScript the #inquiry-sent note shows through CSS :target instead.
+    const note = document.getElementById('inquiry-sent');
+    if (note) note.hidden = true;
     showState('done');
     params.delete('inquiry');
     const query = params.toString();
     try {
-      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + '#contact');
     } catch (error) { /* address stays as is */ }
   }
 
