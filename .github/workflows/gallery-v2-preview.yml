@@ -1,6 +1,14 @@
 name: Proof Gallery V2 Preview
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'proof-gallery-v2.css'
+      - 'proof-gallery-lightbox.js'
+      - 'signature-motion.js'
+      - '.github/workflows/gallery-v2-preview.yml'
   pull_request:
     branches: [main]
     paths:
