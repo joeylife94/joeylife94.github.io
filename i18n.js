@@ -1,5 +1,5 @@
 /**
- * ProblemSolverArc — Lightweight i18n (KO / EN / JA)
+ * Problem Solver Jeon — Lightweight i18n (KO / EN / JA)
  * No dependencies. Stores preference in localStorage.
  *
  * Buyer-facing copy source of truth:
@@ -47,7 +47,7 @@
       'card-sensor-title': "공개 센서 데이터로 기온 예측 실험",
       'card-seoulgyeol-title': "화장품 브랜드 소개·문의 페이지",
       'card-restricted-title': "Slack 업무 요청 관리 도구",
-      'page-title': "전동윤 | 반복 업무 자동화 · 사내 프로그램 · AI — ProblemSolverArc",
+      'page-title': "전동윤 | 반복 업무 자동화 · 사내 프로그램 · AI — Problem Solver Jeon",
       'meta-desc': "엑셀 정리, 자료 수집, 반복 확인 업무를 줄이는 프로그램을 만듭니다. 사내 업무 관리와 기존 서비스 기능 개선도 도와드립니다.",
 
       'nav-about': "소개",
@@ -333,7 +333,7 @@
       'card-sensor-title': "Temperature prediction using public sensor data",
       'card-seoulgyeol-title': "Beauty brand information and inquiry page",
       'card-restricted-title': "Slack request tracking tool",
-      'page-title': "Dongyoun Jeon | Work Automation · Internal Tools · AI — ProblemSolverArc",
+      'page-title': "Dongyoun Jeon | Work Automation · Internal Tools · AI — Problem Solver Jeon",
       'meta-desc': "I help teams cut repetitive work: collecting information, updating spreadsheets, and tracking everyday tasks. I also build internal tools and improve existing software.",
 
       'nav-about': "About",
@@ -619,7 +619,7 @@
       'card-sensor-title': "公開センサーデータによる気温予測の実験",
       'card-seoulgyeol-title': "化粧品ブランドの紹介・お問い合わせページ",
       'card-restricted-title': "Slackの依頼管理ツール",
-      'page-title': "チョン・ドンユン | 業務自動化・社内ツール・AI — ProblemSolverArc",
+      'page-title': "チョン・ドンユン | 業務自動化・社内ツール・AI — Problem Solver Jeon",
       'meta-desc': "データ収集やExcelへの入力、確認作業など、毎日繰り返す業務を減らすツールを作ります。社内管理ツールや既存システムの改善にも対応します。",
 
       'nav-about': "紹介",

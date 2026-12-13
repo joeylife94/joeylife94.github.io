@@ -1,4 +1,4 @@
-# Dongyoun Jeon — ProblemSolverArc
+# Dongyoun Jeon — Problem Solver Jeon
 ### Backend / AI Systems Engineer
 
 I build **backend-first operational systems, controlled AI workflows, and internal tools** for teams that need something more reliable than spreadsheets, chat threads, and manual checks.
@@ -9,7 +9,7 @@ My current focus is narrower than “general web development”:
 
 > **Structure the workflow first. Keep deterministic steps deterministic. Add AI only where it creates practical leverage. Prove the system with executable evidence.**
 
-- 🌐 **[ProblemSolverArc](https://joeylife94.github.io)** — freelance portfolio / service page
+- 🌐 **[Problem Solver Jeon](https://problemsolver-jeon.com)** — freelance portfolio / service page
 - 📫 **dongyoun.jeon@gmail.com**
 - 💼 [LinkedIn](https://www.linkedin.com/in/dongyoun-jeon)
 - 🧑‍💻 [GitHub](https://github.com/joeylife94)
@@ -135,4 +135,4 @@ I start with:
 5. **Where would AI actually reduce effort or improve decisions?**
 6. **What evidence proves the result works?**
 
-That is the operating model behind **ProblemSolverArc**.
+That is the operating model behind **Problem Solver Jeon**.

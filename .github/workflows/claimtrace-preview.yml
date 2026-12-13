@@ -71,9 +71,9 @@ jobs:
               twitter:document.querySelector('meta[name="twitter:card"]')?.content,
               person:JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent||'{}')
             }));
-            if(seo.canonical!=='https://joeylife94.github.io/' ||
+            if(seo.canonical!=='https://problemsolver-jeon.com/' ||
                seo.ogUrl!==seo.canonical || seo.ogType!=='website' ||
-               seo.ogImage!=='https://joeylife94.github.io/img/social-card-buyer.png' ||
+               seo.ogImage!=='https://problemsolver-jeon.com/img/social-card-buyer.png' ||
                seo.twitter!=='summary_large_image' ||
                seo.person.name!=='Dongyoun Jeon')throw Error('P2 social/canonical metadata mismatch '+JSON.stringify(seo));
             const image=await page.evaluate(async()=>{
@@ -85,7 +85,7 @@ jobs:
             if(image.width!==1200||image.height!==630)throw Error('Share card PNG dimensions mismatch '+JSON.stringify(image));
             const robots=await (await page.request.get('http://127.0.0.1:8000/robots.txt')).text();
             const sitemap=await (await page.request.get('http://127.0.0.1:8000/sitemap.xml')).text();
-            if(!robots.includes('sitemap.xml')||!sitemap.includes('https://joeylife94.github.io/'))throw Error('Crawler entry points missing');
+            if(!robots.includes('sitemap.xml')||!sitemap.includes('https://problemsolver-jeon.com/'))throw Error('Crawler entry points missing');
                         await page.locator('[data-i18n="claimtrace-h2"]').scrollIntoViewIfNeeded();
             await page.waitForFunction(() => {
               const img=document.querySelector('.proof-viewer[data-project="claimtrace-v1"] img');
