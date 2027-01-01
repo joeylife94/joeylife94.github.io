@@ -15,6 +15,10 @@
 
   var translations = {
     ko: {
+      'claimtrace-live-demo': "가입 없이 직접 써보기 ↗",
+      'claimtrace-live-note': "공개 데모는 샘플 특허로 청구항 검색·비교와 원문 위치 확인을 체험하는 버전입니다. AI 답변 생성은 꺼져 있습니다.",
+      'card-restricted-live': "가입 없이 직접 써보기 (영어·일본어 화면) ↗",
+      'card-restricted-live-note': "체험 공간은 방문자마다 따로 만들어지고 최대 2시간 뒤 지워집니다. Slack 요청은 모의로 보내며, 실제 개인정보는 입력하지 마세요.",
       'inquiry-title': "줄이고 싶은 일 하나만 들려주세요.",
       'inquiry-intro': "전동윤이 직접 읽고, 먼저 자동화해볼 부분이나 더 확인할 점을 답장드립니다.",
       'inquiry-task': "어떤 일을 반복하고 계세요?",
@@ -301,6 +305,10 @@
     },
 
     en: {
+      'claimtrace-live-demo': "Try it live, no sign-up (Korean interface) ↗",
+      'claimtrace-live-note': "The public demo lets you search and compare claims in sample patents and open the exact source passage. AI-written answers are turned off.",
+      'card-restricted-live': "Try it live, no sign-up ↗",
+      'card-restricted-live-note': "Each visitor gets a separate workspace that is deleted within two hours. Slack requests are simulated. Please do not enter real personal data.",
       'inquiry-title': "What’s one task you’d like to simplify?",
       'inquiry-intro': "I’ll read your note and reply with a place to start or a question to clarify the work.",
       'inquiry-task': "Which task keeps coming up?",
@@ -587,6 +595,10 @@
     },
 
     ja: {
+      'claimtrace-live-demo': "登録なしで試す（韓国語画面）↗",
+      'claimtrace-live-note': "公開デモでは、サンプル特許の請求項の検索・比較と原文の位置確認を試せます。AIによる回答生成はオフにしています。",
+      'card-restricted-live': "登録なしで試す ↗",
+      'card-restricted-live-note': "体験用スペースは訪問者ごとに作られ、最長2時間で削除されます。Slackの依頼は模擬です。実際の個人情報は入力しないでください。",
       'inquiry-title': "減らしたい作業を一つ教えてください。",
       'inquiry-intro': "内容を確認し、自動化できそうな部分や、もう少し伺いたい点を私から返信します。",
       'inquiry-task': "どんな作業を繰り返していますか？",
