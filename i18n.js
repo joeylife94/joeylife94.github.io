@@ -17,7 +17,7 @@
     ko: {
       'claimtrace-live-demo': "가입 없이 직접 써보기 ↗",
       'claimtrace-live-note': "공개 데모는 샘플 특허로 청구항 검색·비교와 원문 위치 확인을 체험하는 버전입니다. AI 답변 생성은 꺼져 있습니다.",
-      'card-restricted-live': "가입 없이 직접 써보기 (영어·일본어 화면) ↗",
+      'card-restricted-live': "가입 없이 직접 써보기 ↗",
       'card-restricted-live-note': "체험 공간은 방문자마다 따로 만들어지고 최대 2시간 뒤 지워집니다. Slack 요청은 모의로 보내며, 실제 개인정보는 입력하지 마세요.",
       'inquiry-title': "줄이고 싶은 일 하나만 들려주세요.",
       'inquiry-intro': "전동윤이 직접 읽고, 먼저 자동화해볼 부분이나 더 확인할 점을 답장드립니다.",
